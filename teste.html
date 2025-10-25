@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memórias e Conexões</title>
+  <style>
+    /* Fundo noturno com gradiente */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000 100%);
+      color: #fff;
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+    }
+
+    /* Estrela */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8);}
+      50% { opacity: 1; transform: scale(1.2);}
+      100% { opacity: 0.2; transform: scale(0.8);}
+    }
+
+    /* Container da frase */
+    .quote-container {
+      text-align: center;
+      max-width: 80%;
+      font-size: 1.5rem;
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    }
+
+    .quote-container::before {
+      content: "✨";
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quote-container">
+    Conexão demais para sermos apenas amigos, problemas demais para sermos namorados e memórias demais para ter que simplesmente esquecer o que fomos.
+  </div>
+
+  <script>
+    // Gerar estrelas aleatórias
+    const numStars = 150;
+    for(let i = 0; i < numStars; i++){
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.width = Math.random() * 3 + 1 + 'px';
+      star.style.height = star.style.width;
+      star.style.animationDuration = (Math.random() * 3 + 1) + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>
